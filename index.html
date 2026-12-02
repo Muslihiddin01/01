@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelWay - Путешествия</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <a href="#home" class="logo">Travel<span>Way</span></a>
+
+    <nav>
+        <a href="#home">Главная</a>
+        <a href="#destinations">Страны</a>
+        <a href="#about">О нас</a>
+    </nav>
+
+    <div class="user-area">
+        <span id="userName"></span>
+        <button id="loginBtn" onclick="openAuth()">Войти</button>
+        <button id="logoutBtn" onclick="logout()" hidden>Выйти</button>
+    </div>
+</header>
+
+<section class="hero" id="home">
+    <div>
+        <h1>Открой мир<br>вместе с TravelWay</h1>
+        <p>Найди своё следующее незабываемое путешествие.</p>
+        <a href="#destinations" class="main-btn">Исследовать страны</a>
+    </div>
+</section>
+
+<section class="destinations" id="destinations">
+
+    <h2>Популярные направления</h2>
+    <p class="subtitle">Выбери страну своей мечты</p>
+
+    <div class="search-box">
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="Поиск страны или города..."
+        >
+        <button onclick="searchPlaces()">Найти</button>
+    </div>
+
+    <div class="filters">
+        <button onclick="filterPlaces('all')">Все</button>
+        <button onclick="filterPlaces('europe')">Европа</button>
+        <button onclick="filterPlaces('asia')">Азия</button>
+        <button onclick="filterPlaces('america')">Америка</button>
+    </div>
+
+    <div class="favorites-section">
+        <button onclick="showFavorites()">
+            ♥ Избранное (<span id="favoriteCount">0</span>)
+        </button>
+        <button onclick="filterPlaces('all')">Все направления</button>
+    </div>
+
+    <div class="cards" id="cards"></div>
+
+</section>
+
+<section class="about" id="about">
+    <h2>О TravelWay</h2>
+    <p>
+        TravelWay помогает тебе находить красивые места,
+        открывать новые страны и планировать путешествия.
+    </p>
+</section>
+
+<footer>
+    <h3>TravelWay</h3>
+    <p>© 2026 TravelWay. Все права защищены.</p>
+</footer>
+
+<!-- Окно авторизации -->
+<div class="modal" id="authModal">
+    <div class="modal-content">
+        <button class="close" onclick="closeModal()">×</button>
+
+        <h2 id="authTitle">Регистрация</h2>
+
+        <input id="authName" placeholder="Ваше имя">
+        <input id="authEmail" type="email" placeholder="Email">
+        <input id="authPassword" type="password" placeholder="Пароль">
+
+        <button class="submit-btn" onclick="handleAuth()">
+            Продолжить
+        </button>
+
+        <p id="authMessage"></p>
+
+        <p>
+            <span id="authSwitchText">Уже есть аккаунт?</span>
+            <button class="switch-btn" onclick="switchAuth()"
+                id="authSwitch">Войти</button>
+        </p>
+    </div>
+</div>
+
+<!-- Подробности страны -->
+<div class="modal" id="detailsModal">
+    <div class="modal-content">
+        <button class="close" onclick="closeDetails()">×</button>
+        <div id="detailsContent"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

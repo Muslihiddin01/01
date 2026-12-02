@@ -1,0 +1,436 @@
+<!DOCTYPE html><html lang="ru"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wayboard — Далёкие страны</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#0F766E',
+        'sticky-note': '#FEF3C7',
+        'on-sticky-note': '#451A03',
+        'light-primary': '#903F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B45309',
+        'light-on-primary-container': '#FFF1EB',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#006F67',
+        'light-tertiary': '#005998',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0072C0',
+        'light-on-tertiary-container': '#EEF3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F5',
+        'light-on-background': '#1F1B17',
+        'light-surface': '#FFF8F5',
+        'light-surface-dim': '#E2D8D2',
+        'light-surface-bright': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FCF2EB',
+        'light-surface-container': '#F6ECE6',
+        'light-surface-container-high': '#F0E6E0',
+        'light-surface-container-highest': '#EAE1DA',
+        'light-on-surface': '#1F1B17',
+        'light-surface-variant': '#FADDCE',
+        'light-on-surface-variant': '#564338',
+        'light-outline': '#897267',
+        'light-outline-variant': '#DDC1B3',
+        'light-inverse-surface': '#342F2B',
+        'light-inverse-on-surface': '#F9EFE8',
+        'light-inverse-primary': '#FFB68E',
+        'dark-primary': '#FFB68E',
+        'dark-on-primary': '#532200',
+        'dark-primary-container': '#B45309',
+        'dark-on-primary-container': '#FFF1EB',
+        'dark-secondary': '#80D5CB',
+        'dark-on-secondary': '#003733',
+        'dark-secondary-container': '#007068',
+        'dark-on-secondary-container': '#9AF0E5',
+        'dark-tertiary': '#9FCAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#0072C0',
+        'dark-on-tertiary-container': '#EEF3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#17130F',
+        'dark-on-background': '#EAE1DA',
+        'dark-surface': '#17130F',
+        'dark-surface-dim': '#17130F',
+        'dark-surface-bright': '#3E3834',
+        'dark-surface-container-lowest': '#110D0A',
+        'dark-surface-container-low': '#1F1B17',
+        'dark-surface-container': '#231F1B',
+        'dark-surface-container-high': '#2E2925',
+        'dark-surface-container-highest': '#393430',
+        'dark-on-surface': '#EAE1DA',
+        'dark-surface-variant': '#564338',
+        'dark-on-surface-variant': '#DDC1B3',
+        'dark-outline': '#A48C7F',
+        'dark-outline-variant': '#564338',
+        'dark-inverse-surface': '#EAE1DA',
+        'dark-inverse-on-surface': '#342F2B',
+        'dark-inverse-primary': '#9B4500',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Rubik"', 'sans-serif'],
+        'body': ['"Rubik"', 'sans-serif'],
+        'label': ['"Rubik"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;family=Red+Hat+Mono:wght@500&amp;family=Rubik:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-surface-variant selection:text-light-on-surface">
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-[240px_1fr]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Navigation Sidebar (Figma File Browser style) -->
+    <aside class="bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-lg min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand -->
+        <div class="flex items-center gap-gutter-sm px-gutter-xs">
+          <div class="w-8 h-8 rounded-sm bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">explore</span>
+          </div>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Wayboard</span>
+        </div>
+
+        <!-- Primary Nav -->
+        <nav aria-label="Разделы досок" class="flex flex-col gap-gutter-xs">
+          <a href="#all" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Все доски</span>
+          </a>
+          <a href="#distant" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm bg-light-surface-variant text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">public</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Далёкие страны</span>
+          </a>
+          <a href="#templates" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome_mosaic</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Шаблоны</span>
+          </a>
+          <a href="#shared" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Общие со мной</span>
+          </a>
+        </nav>
+
+        <!-- Regions -->
+        <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant px-gutter-sm uppercase tracking-wider">Регионы</span>
+          <a href="#asia" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Восточная Азия</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">1</span>
+          </a>
+          <a href="#south-america" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Южная Америка</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">2</span>
+          </a>
+          <a href="#europe" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Северная Европа</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">1</span>
+          </a>
+          <a href="#africa" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Северная Африка</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">1</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- User Profile Footer -->
+      <div class="flex items-center gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+        <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Аня" class="w-8 h-8 rounded-full overflow-hidden border border-light-outline-variant shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCmzFY-LKB68gMWdx77uoNQrvieaJB--8dCBgwj-qwkcaFzvJDyJ89m-p-6rk4myoRsc-sBRYD3QZj07KkmwTRXuFOGB_ROlMWk7n7ZUk8f6iAFLJpdYESRcGiN7dCXT0dhy-BpV2AnBUmC7Irx88XCrYHaxrAML6CmTdPZmUQxAG6Fz9YWVfn9xk9-LO5hp0sQDhJtwOj5PskHE-e4Pp820SvG7VCUjvwIyrzXIJLZcXy4c5U" alt="Аня" class="w-full h-full object-cover">
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Аня Соколова</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">5 активных досок</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Gallery Area -->
+    <div class="flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="border-b border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <!-- Search -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center w-full sm:w-80">
+          <span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3">search</span>
+          <input type="search" placeholder="Поиск по странам и доскам" class="w-full pl-10 pr-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant text-body-md font-body text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <!-- Primary Action -->
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Новая доска</span>
+        </button>
+      </header>
+
+      <!-- Content -->
+      <main class="p-gutter-lg flex flex-col gap-gutter-lg">
+        <!-- Title + Filter Chips -->
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Далёкие страны</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Доски маршрутов по континентам — выберите направление или начните новое.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Фильтр по регионам">
+            <button data-filter="all" type="button" aria-pressed="true" class="filter-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Все</span>
+            </button>
+            <button data-filter="asia" type="button" aria-pressed="false" class="filter-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Азия</span>
+            </button>
+            <button data-filter="america" type="button" aria-pressed="false" class="filter-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Южная Америка</span>
+            </button>
+            <button data-filter="europe" type="button" aria-pressed="false" class="filter-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Исландия</span>
+            </button>
+            <button data-filter="africa" type="button" aria-pressed="false" class="filter-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Африка</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Boards Grid -->
+        <section aria-label="Список досок путешествий" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-lg items-stretch">
+
+          <!-- Board 1: Japan -->
+          <a href="#tokyo-kyoto" data-region="asia" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="board-card h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col hover:border-light-primary transition-colors duration-state-change shadow-sm">
+            <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1400&q=85" alt="Токио и Киото" class="w-full h-44 object-cover">
+            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container">Япония</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">14–21 апр</span>
+                </div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Токио и Киото</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Сакура, синкансэн и храмы Киото · 8 дней.</p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+                <div class="flex items-center -space-x-2">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCmzFY-LKB68gMWdx77uoNQrvieaJB--8dCBgwj-qwkcaFzvJDyJ89m-p-6rk4myoRsc-sBRYD3QZj07KkmwTRXuFOGB_ROlMWk7n7ZUk8f6iAFLJpdYESRcGiN7dCXT0dhy-BpV2AnBUmC7Irx88XCrYHaxrAML6CmTdPZmUQxAG6Fz9YWVfn9xk9-LO5hp0sQDhJtwOj5PskHE-e4Pp820SvG7VCUjvwIyrzXIJLZcXy4c5U" alt="Аня" class="w-6 h-6 rounded-full border border-light-surface-container-lowest object-cover">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCP1znTK43Yr8TOg2w46Btrs_fWX2E_2ifHcE7yoAWYiQJwUvhBTzkNphdDqOzKNwgIoAlZVpq4Zrl--ADnWJK3Yep7O5koEPiCKCRDWMy8Z1krrwKHZhin9XW3cKFh0I-Td_QhOycX91v20ozL49r05kURU3p5APl_hMkOR1mOhT-05tWLzwKEdameAOZZe0AobvHmJ-VkVLH-8llN5cBDgChH4Jng73-l2pCul9wgOubk" alt="Макс" class="w-6 h-6 rounded-full border border-light-surface-container-lowest object-cover">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD_kHMtwsKhPohb-ipl8Vs6q-nkeiVdvZnU8ZLrS4tfYrn6ZgjrJh_u5sv7D33VxNmS4Qa43kQs9fQBtC6JHgcrB8jET9UrlE6kPAQXcTajKtM4tFvcXTT87QCe43o40tmCy1Lt-WlNK6xJHt23gAZTxp72Hr-2FPdMo9Sd78AJEtjqpLyiuQuEvzpzrckn9ptWCd6erkfUyO7ZHpdxwvqdtPSA4Ylb5hFMYMPL64qGsviCvA" alt="Лена" class="w-6 h-6 rounded-full border border-light-surface-container-lowest object-cover">
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">¥ 184 500</span>
+              </footer>
+            </div>
+          </a>
+
+          <!-- Board 2: Patagonia -->
+          <a href="#patagonia" data-region="america" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="board-card h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col hover:border-light-primary transition-colors duration-state-change shadow-sm">
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=85" alt="Патагония и Фиц-Рой" class="w-full h-44 object-cover">
+            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant">Аргентина и Чили</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">3–14 ноя</span>
+                </div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Патагония и Фиц-Рой</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Треккинг, ледники и ночёвки в горных приютах · 12 дней.</p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+                <div class="flex items-center -space-x-2">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCmzFY-LKB68gMWdx77uoNQrvieaJB--8dCBgwj-qwkcaFzvJDyJ89m-p-6rk4myoRsc-sBRYD3QZj07KkmwTRXuFOGB_ROlMWk7n7ZUk8f6iAFLJpdYESRcGiN7dCXT0dhy-BpV2AnBUmC7Irx88XCrYHaxrAML6CmTdPZmUQxAG6Fz9YWVfn9xk9-LO5hp0sQDhJtwOj5PskHE-e4Pp820SvG7VCUjvwIyrzXIJLZcXy4c5U" alt="Аня" class="w-6 h-6 rounded-full border border-light-surface-container-lowest object-cover">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCP1znTK43Yr8TOg2w46Btrs_fWX2E_2ifHcE7yoAWYiQJwUvhBTzkNphdDqOzKNwgIoAlZVpq4Zrl--ADnWJK3Yep7O5koEPiCKCRDWMy8Z1krrwKHZhin9XW3cKFh0I-Td_QhOycX91v20ozL49r05kURU3p5APl_hMkOR1mOhT-05tWLzwKEdameAOZZe0AobvHmJ-VkVLH-8llN5cBDgChH4Jng73-l2pCul9wgOubk" alt="Макс" class="w-6 h-6 rounded-full border border-light-surface-container-lowest object-cover">
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">$ 2 450</span>
+              </footer>
+            </div>
+          </a>
+
+          <!-- Board 3: Peru -->
+          <a href="#peru" data-region="america" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="board-card h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col hover:border-light-primary transition-colors duration-state-change shadow-sm">
+            <img src="https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=1400&q=85" alt="Мачу-Пикчу и Анды" class="w-full h-44 object-cover">
+            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant">Перу</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">10–19 сен</span>
+                </div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Мачу-Пикчу и Анды</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-balance">Куско, Священная долина и рассвет в горах · 10 дней.</p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+                <div class="flex items-center -space-x-2">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD_kHMtwsKhPohb-ipl8Vs6q-nkeiVdvZnU8ZLrS4tfYrn6ZgjrJh_u5sv7D33VxNmS4Qa43kQs9fQBtC6JHgcrB8jET9UrlE6kPAQXcTajKtM4tFvcXTT87QCe43o40tmCy1Lt-WlNK6xJHt23gAZTxp72Hr-2FPdMo9Sd78AJEtjqpLyiuQuEvzpzrckn9ptWCd6erkfUyO7ZHpdxwvqdtPSA4Ylb5hFMYMPL64qGsviCvA" alt="Лена" class="w-6 h-6 rounded-full border border-light-surface-container-lowest object-cover">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCmzFY-LKB68gMWdx77uoNQrvieaJB--8dCBgwj-qwkcaFzvJDyJ89m-p-6rk4myoRsc-sBRYD3QZj07KkmwTRXuFOGB_ROlMWk7n7ZUk8f6iAFLJpdYESRcGiN7dCXT0dhy-BpV2AnBUmC7Irx88XCrYHaxrAML6CmTdPZmUQxAG6Fz9YWVfn9xk9-LO5hp0sQDhJtwOj5PskHE-e4Pp820SvG7VCUjvwIyrzXIJLZcXy4c5U" alt="Аня" class="w-6 h-6 rounded-full border border-light-surface-container-lowest object-cover">
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">$ 1 890</span>
+              </footer>
+            </div>
+          </a>
+
+          <!-- Board 4: Iceland -->
+          <a href="#iceland" data-region="europe" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="board-card h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col hover:border-light-primary transition-colors duration-state-change shadow-sm">
+            <img src="https://images.unsplash.com/photo-1476610182048-b716b8518aae?auto=format&fit=crop&w=1400&q=85" alt="Кольцо по Исландии" class="w-full h-44 object-cover">
+            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant">Исландия</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">5–12 июл</span>
+                </div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Кольцо по Исландии</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Водопады, чёрные пляжи и геотермальные лагуны · 7 дней.</p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+                <div class="flex items-center -space-x-2">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCP1znTK43Yr8TOg2w46Btrs_fWX2E_2ifHcE7yoAWYiQJwUvhBTzkNphdDqOzKNwgIoAlZVpq4Zrl--ADnWJK3Yep7O5koEPiCKCRDWMy8Z1krrwKHZhin9XW3cKFh0I-Td_QhOycX91v20ozL49r05kURU3p5APl_hMkOR1mOhT-05tWLzwKEdameAOZZe0AobvHmJ-VkVLH-8llN5cBDgChH4Jng73-l2pCul9wgOubk" alt="Макс" class="w-6 h-6 rounded-full border border-light-surface-container-lowest object-cover">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD_kHMtwsKhPohb-ipl8Vs6q-nkeiVdvZnU8ZLrS4tfYrn6ZgjrJh_u5sv7D33VxNmS4Qa43kQs9fQBtC6JHgcrB8jET9UrlE6kPAQXcTajKtM4tFvcXTT87QCe43o40tmCy1Lt-WlNK6xJHt23gAZTxp72Hr-2FPdMo9Sd78AJEtjqpLyiuQuEvzpzrckn9ptWCd6erkfUyO7ZHpdxwvqdtPSA4Ylb5hFMYMPL64qGsviCvA" alt="Лена" class="w-6 h-6 rounded-full border border-light-surface-container-lowest object-cover">
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">€ 1 640</span>
+              </footer>
+            </div>
+          </a>
+
+          <!-- Board 5: Morocco -->
+          <a href="#morocco" data-region="africa" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="board-card h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col hover:border-light-primary transition-colors duration-state-change shadow-sm">
+            <img src="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=1400&q=85" alt="Марракеш и Сахара" class="w-full h-44 object-cover">
+            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant">Марокко</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">18–24 окт</span>
+                </div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Марракеш и Сахара</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Риады медины, Атласские горы и ночь в пустыне · 6 дней.</p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+                <div class="flex items-center -space-x-2">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCmzFY-LKB68gMWdx77uoNQrvieaJB--8dCBgwj-qwkcaFzvJDyJ89m-p-6rk4myoRsc-sBRYD3QZj07KkmwTRXuFOGB_ROlMWk7n7ZUk8f6iAFLJpdYESRcGiN7dCXT0dhy-BpV2AnBUmC7Irx88XCrYHaxrAML6CmTdPZmUQxAG6Fz9YWVfn9xk9-LO5hp0sQDhJtwOj5PskHE-e4Pp820SvG7VCUjvwIyrzXIJLZcXy4c5U" alt="Аня" class="w-6 h-6 rounded-full border border-light-surface-container-lowest object-cover">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCP1znTK43Yr8TOg2w46Btrs_fWX2E_2ifHcE7yoAWYiQJwUvhBTzkNphdDqOzKNwgIoAlZVpq4Zrl--ADnWJK3Yep7O5koEPiCKCRDWMy8Z1krrwKHZhin9XW3cKFh0I-Td_QhOycX91v20ozL49r05kURU3p5APl_hMkOR1mOhT-05tWLzwKEdameAOZZe0AobvHmJ-VkVLH-8llN5cBDgChH4Jng73-l2pCul9wgOubk" alt="Макс" class="w-6 h-6 rounded-full border border-light-surface-container-lowest object-cover">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD_kHMtwsKhPohb-ipl8Vs6q-nkeiVdvZnU8ZLrS4tfYrn6ZgjrJh_u5sv7D33VxNmS4Qa43kQs9fQBtC6JHgcrB8jET9UrlE6kPAQXcTajKtM4tFvcXTT87QCe43o40tmCy1Lt-WlNK6xJHt23gAZTxp72Hr-2FPdMo9Sd78AJEtjqpLyiuQuEvzpzrckn9ptWCd6erkfUyO7ZHpdxwvqdtPSA4Ylb5hFMYMPL64qGsviCvA" alt="Лена" class="w-6 h-6 rounded-full border border-light-surface-container-lowest object-cover">
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">€ 980</span>
+              </footer>
+            </div>
+          </a>
+
+          <!-- Card 6: Create New Board -->
+          <button type="button" class="h-full min-h-64 rounded-md border-2 border-dashed border-light-outline-variant bg-light-surface-container-low hover:border-light-primary hover:bg-light-surface-container p-gutter-lg flex flex-col items-center justify-center gap-gutter-sm text-center transition-colors duration-state-change">
+            <div class="w-12 h-12 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">add_location_alt</span>
+            </div>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Создать доску</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Новый маршрут в далёкую страну с нуля или по шаблону</span>
+          </button>
+
+        </section>
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const chips = document.querySelectorAll('.filter-chip');
+      const cards = document.querySelectorAll('.board-card');
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const region = chip.dataset.filter;
+          chips.forEach((c) => {
+            c.classList.remove('bg-light-primary', 'text-light-on-primary');
+            c.classList.add('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'text-light-on-surface');
+            c.setAttribute('aria-pressed', 'false');
+          });
+          chip.classList.add('bg-light-primary', 'text-light-on-primary');
+          chip.classList.remove('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'text-light-on-surface');
+          chip.setAttribute('aria-pressed', 'true');
+
+          cards.forEach((card) => {
+            if (region === 'all' || card.dataset.region === region) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
